@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Beyond 7 Luxury Cafe</title>
+  <meta name="description" content="Explore the curated menu at Beyond 7 — from artisanal starters and gourmet mains to handcrafted cocktails and decadent desserts." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader">
+    <div class="loader-content">
+      <div class="logo-text">Beyond <span class="logo-accent">7</span></div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-text">Beyond <span class="logo-accent">7</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="booking.html" class="nav-cta">Book a Table</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <span class="section-label">Culinary Journey</span>
+    <h1 class="section-title">Our Menu</h1>
+    <hr class="gold-divider" style="margin: 16px auto;" />
+    <p class="section-subtitle">Every dish tells a story. Explore our carefully curated collection of flavors from around the world.</p>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu-section page-transition">
+    <div class="container">
+      <!-- Controls -->
+      <div class="menu-controls reveal">
+        <div class="menu-tabs">
+          <button class="menu-tab active" data-category="all">All</button>
+          <button class="menu-tab" data-category="starters">Starters</button>
+          <button class="menu-tab" data-category="mains">Main Course</button>
+          <button class="menu-tab" data-category="desserts">Desserts</button>
+          <button class="menu-tab" data-category="cocktails">Cocktails</button>
+          <button class="menu-tab" data-category="beverages">Beverages</button>
+        </div>
+        <div class="menu-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="menuSearch" placeholder="Search dishes..." />
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner reveal">
+    <div class="container">
+      <h2>Found Something You <span style="color: var(--gold)">Love</span>?</h2>
+      <p>Reserve your table and let our chefs bring these flavors to life for you.</p>
+      <a href="booking.html" class="btn btn-primary">Book Your Table</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">Beyond <span class="logo-accent">7</span></div>
+          <p>Vadodara's premier luxury cafe experience. Where every sip tells a story and every bite is an adventure.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="booking.html">Reservations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li><a href="#">Mon - Thu: 10AM - 11PM</a></li>
+            <li><a href="#">Fri - Sat: 10AM - 12AM</a></li>
+            <li><a href="#">Sunday: 9AM - 11PM</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li>
+              <span class="icon">📍</span>
+              <span>Race Course Road, Vadodara, Gujarat 390007</span>
+            </li>
+            <li>
+              <span class="icon">📞</span>
+              <span>+91 98765 43210</span>
+            </li>
+            <li>
+              <span class="icon">✉️</span>
+              <span>hello@beyond7.cafe</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beyond 7. All rights reserved.</span>
+        <span>Designed with ♥ in Vadodara</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Beyond 7</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- Admin Login -->
+  <div class="admin-login-page" id="adminLogin">
+    <div class="admin-login-card">
+      <div class="logo-text">Beyond <span class="logo-accent">7</span></div>
+      <p class="subtitle">Admin Dashboard</p>
+      <form class="login-form" id="loginForm">
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter admin password" required />
+        </div>
+        <div class="login-error" id="loginError">Invalid password</div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <p style="margin-top: 24px; color: var(--text-muted); font-size: 0.8rem;">
+        Default password: <strong>beyond7admin</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Layout -->
+  <div class="admin-layout" id="adminDashboard">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-text">Beyond <span class="logo-accent">7</span></div>
+        <div class="admin-badge">Admin Panel</div>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#" class="active" data-panel="dashboardPanel">
+          <span class="icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" data-panel="menuPanel">
+          <span class="icon">🍽️</span>
+          <span>Menu Items</span>
+        </a>
+        <a href="#" data-panel="bookingsPanel">
+          <span class="icon">📅</span>
+          <span>Bookings</span>
+        </a>
+        <a href="#" data-panel="settingsPanel">
+          <span class="icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" id="logoutBtn">
+          <span class="icon">🚪</span>
+          <span>Logout</span>
+        </a>
+        <a href="index.html" style="margin-top: 12px;">
+          <span class="icon">🌐</span>
+          <span>View Website</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <!-- Header -->
+      <div class="admin-header">
+        <h1>Dashboard Overview</h1>
+        <span class="date" id="adminDate"></span>
+      </div>
+
+      <!-- ═══ Dashboard Panel ═══ -->
+      <div class="admin-panel active" id="dashboardPanel">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🍽️</div>
+            <div class="stat-value" id="statMenuItems">0</div>
+            <div class="stat-label">Menu Items</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value" id="statTotalBookings">0</div>
+            <div class="stat-label">Total Bookings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📌</div>
+            <div class="stat-value" id="statTodayBookings">0</div>
+            <div class="stat-label">Today's Bookings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-value" id="statPending">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+        </div>
+
+        <div class="panel-header">
+          <h2>Recent Bookings</h2>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Guest</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Guests</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentBookingsBody">
+              <tr>
+                <td colspan="5" style="text-align:center;color:var(--text-muted);padding:40px;">
+                  No bookings yet
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ Menu Panel ═══ -->
+      <div class="admin-panel" id="menuPanel">
+        <div class="panel-header">
+          <h2>Menu Items</h2>
+          <button class="btn btn-primary" id="addMenuBtn" style="padding: 10px 24px; font-size: 0.8rem;">+ Add Item</button>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Type</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="menuTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ Bookings Panel ═══ -->
+      <div class="admin-panel" id="bookingsPanel">
+        <div class="panel-header">
+          <h2>All Bookings</h2>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Guest</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Guests</th>
+                <th>Occasion</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ Settings Panel ═══ -->
+      <div class="admin-panel" id="settingsPanel">
+        <div class="panel-header">
+          <h2>Settings</h2>
+        </div>
+        <form id="settingsForm">
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3>Cafe Information</h3>
+              <div class="form-group">
+                <label for="settingName">Cafe Name</label>
+                <input type="text" id="settingName" />
+              </div>
+              <div class="form-group">
+                <label for="settingPhone">Phone Number</label>
+                <input type="text" id="settingPhone" />
+              </div>
+              <div class="form-group">
+                <label for="settingEmail">Email</label>
+                <input type="email" id="settingEmail" />
+              </div>
+            </div>
+            <div class="settings-card">
+              <h3>Location & Hours</h3>
+              <div class="form-group">
+                <label for="settingAddress">Address</label>
+                <textarea id="settingAddress" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="settingHours">Opening Hours</label>
+                <input type="text" id="settingHours" />
+              </div>
+              <div class="form-group">
+                <label for="settingDesc">Description</label>
+                <textarea id="settingDesc" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 24px;">
+            <button type="submit" class="btn btn-primary" style="padding: 12px 32px; font-size: 0.85rem;">Save Settings</button>
+          </div>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Menu Item Modal -->
+  <div class="admin-modal-overlay">
+    <div class="admin-modal" id="menuModal">
+      <h3>Add Menu Item</h3>
+      <form id="menuItemForm">
+        <div class="form-group">
+          <label for="itemName">Item Name</label>
+          <input type="text" id="itemName" placeholder="e.g. Truffle Pasta" required />
+        </div>
+        <div class="form-group">
+          <label for="itemCategory">Category</label>
+          <select id="itemCategory" required>
+            <option value="starters">Starters</option>
+            <option value="mains">Main Course</option>
+            <option value="desserts">Desserts</option>
+            <option value="cocktails">Cocktails</option>
+            <option value="beverages">Beverages</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemPrice">Price (₹)</label>
+          <input type="number" id="itemPrice" placeholder="e.g. 450" required />
+        </div>
+        <div class="form-group">
+          <label for="itemDescription">Description</label>
+          <textarea id="itemDescription" rows="2" placeholder="Brief description..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="itemType">Type</label>
+          <select id="itemType" required>
+            <option value="veg">Veg</option>
+            <option value="non-veg">Non-Veg</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="closeMenuModal" style="padding: 10px 24px; font-size: 0.8rem;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.8rem;">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
